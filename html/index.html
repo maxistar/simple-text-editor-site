@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Simple Text Editor has moved</title>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQPG8QPYVQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      gtag('js', new Date());
+      gtag('config', 'G-CQPG8QPYVQ');
+      gtag('event', 'legacy_site_redirect', {
+        transport_type: 'beacon',
+        event_callback: redirectToNewSite,
+        event_timeout: 1500
+      });
+
+      function redirectToNewSite() {
+        window.location.replace('https://simpleditor.org/');
+      }
+
+      window.setTimeout(redirectToNewSite, 1600);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=https://simpleditor.org/" />
+    </noscript>
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        color: #16211f;
+        background: #f4f7f4;
+      }
+
+      main {
+        max-width: 36rem;
+      }
+
+      a {
+        color: #2666a5;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Simple Text Editor has moved</h1>
+      <p>You are being redirected to the new website.</p>
+      <p><a href="https://simpleditor.org/">Continue to simpleditor.org</a></p>
+    </main>
+  </body>
+</html>
