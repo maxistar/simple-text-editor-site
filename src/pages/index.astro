@@ -15,8 +15,24 @@ import { site } from '../data/site';
         </p>
         <DownloadButtons />
       </div>
-      <div class="hero-media" aria-label="Simple Text Editor screenshot">
-        <img src="/images/screenshot-editor.png" alt="Simple Text Editor editing a plain text file" />
+      <div class="hero-media">
+        <video
+          class="editor-demo"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="/images/editor-demo-poster.png"
+          aria-label="Simple Text Editor typing a short note"
+        >
+          <source src="/images/editor-demo.webm" type="video/webm" />
+          <img src="/images/editor-demo-poster.png" alt="Simple Text Editor with a short note about being fast, ad-free, and open source" />
+        </video>
+        <img
+          class="editor-demo-reduced"
+          src="/images/editor-demo-poster.png"
+          alt="Simple Text Editor with a short note about being fast, ad-free, and open source"
+        />
       </div>
     </div>
   </section>
@@ -84,11 +100,25 @@ import { site } from '../data/site';
     justify-content: center;
   }
 
-  .hero-media img {
+  .hero-media :is(video, img) {
     width: min(320px, 80vw);
     border: 1px solid var(--line);
     border-radius: 8px;
     box-shadow: var(--shadow);
+  }
+
+  .editor-demo-reduced {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .editor-demo {
+      display: none;
+    }
+
+    .editor-demo-reduced {
+      display: block;
+    }
   }
 
   .panel h2 {
