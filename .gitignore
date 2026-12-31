@@ -2,3 +2,4 @@ node_modules
 .idea
 build
 .astro
+src/data/generated-releases.json

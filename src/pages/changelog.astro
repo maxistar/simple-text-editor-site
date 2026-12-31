@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { releaseHistory } from '../data/release.mjs';
+
+const releaseDateFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout title="Changelog" description="Release history and changelog for Simple Text Editor for Android.">
+  <section class="page-header">
+    <div class="wrap prose">
+      <p class="eyebrow">Releases</p>
+      <h1>Changelog</h1>
+      <p class="lead">Release notes for Simple Text Editor for Android.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose release-list">
+      {releaseHistory.map((release) => (
+        <article class="release">
+          <h2>Version {release.versionName}</h2>
+          <p class="release-meta">
+            Version code {release.versionCode} ·
+            <time datetime={release.publishedAt}>
+              {releaseDateFormatter.format(new Date(release.publishedAt))}
+            </time>
+          </p>
+          <ul>
+            {release.notes.map((note) => <li>{note}</li>)}
+          </ul>
+          <p><a href={release.releaseUrl}>View GitHub release</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .release + .release {
+    margin-top: 44px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+
+  .release h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+
+  .release-meta {
+    margin-top: 0;
+    font-size: 0.95rem;
+  }
+</style>

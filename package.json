@@ -6,14 +6,21 @@
   "author": "Maxim Starikov",
   "license": "MIT",
   "dependencies": {
-    "astro": "^5.2.5"
+    "astro": "^7.5.5"
   },
   "scripts": {
     "serve": "astro preview",
+    "predev": "node scripts/fetch-release-history.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/fetch-release-history.mjs",
     "build": "astro build",
     "upload": "rsync -avz build/ maxim@maxistar.ru:/var/www/texteditor.maxistar/public"
   },
-  "devDependencies": {
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    }
   }
 }

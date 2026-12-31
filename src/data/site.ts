@@ -3,8 +3,6 @@ export const site = {
   url: 'https://simpleditor.org',
   analyticsId: 'G-QZQFDHF4N8',
   packageId: 'com.maxistar.textpad',
-  version: '1.29.1',
-  versionCode: '58',
   minAndroid: 'Android 5.0 or newer',
   appStore: {
     googlePlay: 'https://play.google.com/store/apps/details?id=com.maxistar.textpad&hl=en_US&gl=US',
@@ -13,10 +11,6 @@ export const site = {
     issues: 'https://github.com/maxistar/TextPad/issues',
     crowdin: 'https://crowdin.com/project/simple-text-editor',
   },
-  changelog: [
-    'Added a new size option, thanks to Christian for the feature request and donation.',
-    'Changed the website to https://simpleditor.org.',
-  ],
 };
 
 export const donationLinks = {

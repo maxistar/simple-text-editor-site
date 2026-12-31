@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
+import release from '../data/release.mjs';
 import { site } from '../data/site';
 ---
 
@@ -18,15 +19,16 @@ import { site } from '../data/site';
     <div class="wrap grid two">
       <div class="panel">
         <h2>Current release</h2>
-        <p><strong>Version:</strong> {site.version}</p>
-        <p><strong>Version code:</strong> {site.versionCode}</p>
+        <p><strong>Version:</strong> {release.versionName}</p>
+        <p><strong>Version code:</strong> {release.versionCode}</p>
         <p><strong>Android requirement:</strong> {site.minAndroid}</p>
       </div>
       <div class="panel">
-        <h2>Latest changelog</h2>
+        <h2>What's new</h2>
         <ul>
-          {site.changelog.map((item) => <li>{item}</li>)}
+          {release.notes.map((item) => <li>{item}</li>)}
         </ul>
+        <p><a href="/changelog/">See all release notes</a></p>
       </div>
     </div>
   </section>
