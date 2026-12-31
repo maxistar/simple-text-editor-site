@@ -9,10 +9,12 @@ const repository = 'maxistar/TextPad';
 const stableTagPattern = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 
 async function getJson(url) {
+  const token = process.env.GITHUB_TOKEN;
   const response = await fetch(url, {
     headers: {
       accept: 'application/vnd.github+json',
       'user-agent': 'simple-text-editor-website-release-history',
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
     },
   });
   if (!response.ok) throw new Error(`GitHub request failed (${response.status}): ${url}`);
